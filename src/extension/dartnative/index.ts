@@ -9,3 +9,4 @@ export { findDartNativeSdk, resolveDnExecutable, isDartNativeDebugSession, isPat
 export { patchProgressForDartNative, isDevToolsPageSupportedForDartNative } from "./debug_hooks";
 export { isUriInsideDartNativeProject, resolveBinaryForFolder, getArgsForFolder, toolNameForFolder, buildDartNativeCliArgs } from "./cli_runner";
 export { validateDartNativeSdkFolder, pickDartNativeSdkFolder, promptToLocateDartNativeSdk, setDartNativeLicenseKeyCommand } from "./sdk_locator";
+export { dartExtensionClash, dartExtensionIdentifier, explainDartExtensionClash, flutterExtensionIdentifier } from "./dart_extension";
