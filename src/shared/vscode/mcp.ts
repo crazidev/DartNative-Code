@@ -12,7 +12,7 @@ export class McpTools implements IAmDisposable {
 		private readonly dartCapabilities: DartCapabilities,
 		private readonly dartToolingDaemon: DartToolingDaemon | undefined,
 	) {
-		this.disposables.push(vs.lm.registerTool("get_dart_tooling_daemon_dtd_uri", {
+		this.disposables.push(vs.lm.registerTool("get_dartnative_tooling_daemon_dtd_uri", {
 			invoke: async () => {
 				if (!dartCapabilities.supportsToolingDaemon)
 					throw new Error("DTD is not available for this version of Flutter/Dart, please upgrade.");
@@ -23,7 +23,7 @@ export class McpTools implements IAmDisposable {
 			},
 		}));
 
-		this.disposables.push(vs.lm.registerTool("dart_format", {
+		this.disposables.push(vs.lm.registerTool("dartnative_format", {
 			invoke: async (options) => {
 				const input = options.input as any;
 				const filePath = input?.filePath;
@@ -54,7 +54,7 @@ export class McpTools implements IAmDisposable {
 			}
 		}));
 
-		this.disposables.push(vs.lm.registerTool("dart_fix", {
+		this.disposables.push(vs.lm.registerTool("dartnative_fix", {
 			invoke: async (options) => {
 				const input = options.input as any;
 				const filePath = input?.filePath;

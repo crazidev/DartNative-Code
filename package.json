@@ -787,26 +787,26 @@
 		],
 		"languageModelTools": [
 			{
-				"name": "get_dart_tooling_daemon_dtd_uri",
-				"when": "dart-code:anyProjectLoaded",
+				"name": "get_dartnative_tooling_daemon_dtd_uri",
+				"when": "dart-code:anyProjectLoaded && dartnative:active",
 				"displayName": "Get the Dart Tooling Daemon (DTD) URI",
 				"userDescription": "Gets the URI to connect to the Dart Tooling Daemon (DTD).",
 				"modelDescription": "Gets the URI to connect to the Dart Tooling Daemon (DTD).",
 				"canBeReferencedInPrompt": true,
-				"toolReferenceName": "get_dtd_uri",
+				"toolReferenceName": "get_dartnative_dtd_uri",
 				"inputSchema": {
 					"type": "object",
 					"properties": {}
 				}
 			},
 			{
-				"name": "dart_format",
-				"when": "dart-code:anyProjectLoaded",
+				"name": "dartnative_format",
+				"when": "dart-code:anyProjectLoaded && dartnative:active",
 				"displayName": "Format a Dart document",
 				"userDescription": "Formats the specified Dart document.",
 				"modelDescription": "Formats the code in the specified Dart document by absolute file path. ALWAYS use this tool for formatting Dart files because there may be unsaved changes from the user not visible on disk. NEVER use the terminal or try to fix formatting manually unless EXPLICITLY instructed.",
 				"canBeReferencedInPrompt": true,
-				"toolReferenceName": "dart_format",
+				"toolReferenceName": "dartnative_format",
 				"inputSchema": {
 					"type": "object",
 					"properties": {
@@ -821,13 +821,13 @@
 				}
 			},
 			{
-				"name": "dart_fix",
-				"when": "dart-code:anyProjectLoaded",
+				"name": "dartnative_fix",
+				"when": "dart-code:anyProjectLoaded && dartnative:active",
 				"displayName": "Fix All in file/workspace",
 				"userDescription": "Runs all available fixes either in a single file (`source.fixAll`) or across the workspace (**Dart: Fix All in Workspace** command).",
 				"modelDescription": "Runs all available fixes either in a single file (`source.fixAll`) if a filePath is provided, or across the whole workspace (**Dart: Fix All in Workspace** command) if not. This command only fixes issues that have automated fixes and may not solve all problems.",
 				"canBeReferencedInPrompt": true,
-				"toolReferenceName": "dart_fix",
+				"toolReferenceName": "dartnative_fix",
 				"inputSchema": {
 					"type": "object",
 					"properties": {
@@ -1500,7 +1500,7 @@
 			],
 			"view/title": [
 				{
-					"when": "view =~ /^sidebarDevTools/",
+					"when": "view =~ /^dartnativeDevTools/",
 					"group": "dart@1",
 					"command": "_dart.settings.openDevToolsLocationSetting"
 				},
@@ -1530,30 +1530,30 @@
 					"command": "flutter.doctor.sidebar"
 				},
 				{
-					"when": "view == dartDependencyTree",
+					"when": "view == dartnativeDependencyTree",
 					"command": "dart.addDependency",
 					"group": "navigation@1"
 				},
 				{
-					"when": "view == dartDependencyTree",
+					"when": "view == dartnativeDependencyTree",
 					"command": "dart.addDevDependency"
 				}
 			],
 			"view/item/context": [
 				{
-					"when": "view == dartDependencyTree && viewItem =~ /dart-code:depDependenciesNode/",
+					"when": "view == dartnativeDependencyTree && viewItem =~ /dart-code:depDependenciesNode/",
 					"command": "dart.addDependency"
 				},
 				{
-					"when": "view == dartDependencyTree && viewItem =~ /dart-code:depDevDependenciesNode/",
+					"when": "view == dartnativeDependencyTree && viewItem =~ /dart-code:depDevDependenciesNode/",
 					"command": "dart.addDevDependency"
 				},
 				{
-					"when": "view == dartDependencyTree && viewItem =~ /dart-code:dep(Dev)?DependencyPackageNode/",
+					"when": "view == dartnativeDependencyTree && viewItem =~ /dart-code:dep(Dev)?DependencyPackageNode/",
 					"command": "_dart.removeDependencyFromTreeNode"
 				},
 				{
-					"when": "view == dartDependencyTree && viewItem =~ /dart-code:depPubHostedPackageNode/",
+					"when": "view == dartnativeDependencyTree && viewItem =~ /dart-code:depPubHostedPackageNode/",
 					"command": "_dart.openDependencyPageFromTreeNode",
 					"group": "navigation@1"
 				}
@@ -1587,7 +1587,7 @@
 		"viewsContainers": {
 			"activitybar": [
 				{
-					"id": "sidebarDevToolsContainer",
+					"id": "dartnativeDevToolsContainer",
 					"title": "Dart Native",
 					"icon": "media/icons/sidebar/flutter.svg"
 				}
@@ -1596,37 +1596,37 @@
 		"views": {
 			"explorer": [
 				{
-					"id": "dartDependencyTree",
+					"id": "dartnativeDependencyTree",
 					"name": "Dependencies",
-					"when": "dart-code:anyProjectLoaded && config.dart.enablePub",
+					"when": "dart-code:anyProjectLoaded && config.dart.enablePub && dartnative:active",
 					"icon": "$(package)"
 				}
 			],
-			"sidebarDevToolsContainer": [
+			"dartnativeDevToolsContainer": [
 				{
-					"id": "sidebarDevToolsMemory",
+					"id": "dartnativeDevToolsMemory",
 					"type": "webview",
 					"name": "Memory",
 					"contextualTitle": "Dart Native: Memory",
-					"when": "dart-code:anyFlutterProjectLoaded && dart-code:devToolsSidebar.memory",
+					"when": "dart-code:anyFlutterProjectLoaded && dart-code:devToolsSidebar.memory && dartnative:active",
 					"visibility": "collapsed",
 					"icon": "media/icons/sidebar/memory.svg"
 				},
 				{
-					"id": "sidebarDevToolsNetwork",
+					"id": "dartnativeDevToolsNetwork",
 					"type": "webview",
 					"name": "Network",
 					"contextualTitle": "Dart Native: Network",
-					"when": "dart-code:anyFlutterProjectLoaded && dart-code:devToolsSidebar.network",
+					"when": "dart-code:anyFlutterProjectLoaded && dart-code:devToolsSidebar.network && dartnative:active",
 					"visibility": "collapsed",
 					"icon": "media/icons/sidebar/network.svg"
 				},
 				{
-					"id": "sidebarDevToolsLogging",
+					"id": "dartnativeDevToolsLogging",
 					"type": "webview",
 					"name": "Logging",
 					"contextualTitle": "Dart Native: Logging",
-					"when": "dart-code:anyFlutterProjectLoaded && dart-code:devToolsSidebar.logging",
+					"when": "dart-code:anyFlutterProjectLoaded && dart-code:devToolsSidebar.logging && dartnative:active",
 					"visibility": "collapsed",
 					"icon": "media/icons/sidebar/logging.svg"
 				}

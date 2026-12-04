@@ -40,7 +40,7 @@ export class SidebarDevTools extends DevToolsEmbeddedViewOrSidebarView {
 		void vs.commands.executeCommand("setContext", `${SIDEBAR_DEVTOOLS_AVAILABLE_PREFIX}${this.page.id}`, true);
 		this.webViewProvider = new MyWebViewProvider(this, this.page.title, devTools, dartCapabilities, logger);
 		this.disposables.push(this.webViewProvider);
-		this.disposables.push(vs.window.registerWebviewViewProvider(`sidebarDevTools${this.page.commandSuffix}`, this.webViewProvider, { webviewOptions: { retainContextWhenHidden: true } }));
+		this.disposables.push(vs.window.registerWebviewViewProvider(`dartnativeDevTools${this.page.commandSuffix}`, this.webViewProvider, { webviewOptions: { retainContextWhenHidden: true } }));
 
 	}
 
@@ -81,7 +81,7 @@ export class SidebarDevTools extends DevToolsEmbeddedViewOrSidebarView {
 
 		await this.webViewProvider.setUrls(urls);
 		if (forceShow) {
-			await vs.commands.executeCommand(`sidebarDevTools${this.page.commandSuffix}.focus`);
+			await vs.commands.executeCommand(`dartnativeDevTools${this.page.commandSuffix}.focus`);
 			this.webViewProvider.webviewView?.show(true);
 		}
 	}
