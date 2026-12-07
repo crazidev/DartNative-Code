@@ -2,6 +2,15 @@
 
 All notable changes to the "dartnative" extension will be documented in this file.
 
+## [3.145.3] - 2026-12-07
+
+### Fixed
+- **Automatic DartNative SDK detection**: Activate normally when `dartnative.dartNativeSdkPath` is left blank and the SDK (`bin/dn`) is resolved from the project, `DARTNATIVE_ROOT`, or `PATH`.
+- **Coexistence with the Dart extension**: When `Dart-Code.dart-code` is enabled, step aside in non-DartNative workspaces so the Dart extension activates without command conflicts, and in DartNative workspaces show a `"DartNative off"` status bar indicator with instructions to disable the Dart/Flutter extensions for that workspace.
+
+### Changed
+- **Renamed views and language model tools**: Renamed views, the DevTools view container, and language model tools that conflicted with the Dart extension (`dartnativeDependencyTree`, `dartnativeDevTools*`, `dartnativeDevToolsContainer`, `dartnative_fix`, `dartnative_format`, `get_dartnative_tooling_daemon_dtd_uri`) and gated them behind a new `dartnative:active` context key. Prompts referencing `#dart_fix`, `#dart_format`, or `#get_dtd_uri` should now use `#dartnative_fix`, `#dartnative_format`, or `#get_dartnative_dtd_uri`.
+
 ## [3.145.2] - 2026-11-02
 
 ### Added
