@@ -444,6 +444,54 @@ function main() {
             }
         }
     }
+    // 15. Rename ids that the Dart extension contributes too (views, view containers and language model
+    // tools), so that VS Code doesn't report duplicates when both extensions are installed. This comes after
+    // the other view changes, which use the upstream ids.
+    if (overlay.renameIds) {
+        // A prefix renames when clauses that match views by it, such as `view =~ /^sidebarDevTools/`.
+        const idRenames = { ...(overlay.renameIds.views || {}), ...(overlay.renameIds.viewIdPrefixes || {}), ...(overlay.renameIds.viewContainers || {}) };
+        const escaped = Object.keys(idRenames).map((id) => id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+        if (escaped.length) {
+            const idPattern = new RegExp(`\\b(${escaped.join("|")})\\b`, "g");
+            const renameIn = (value) => {
+                if (typeof value === "string")
+                    return value.replace(idPattern, (id) => idRenames[id]);
+                if (Array.isArray(value))
+                    return value.map(renameIn);
+                if (value && typeof value === "object")
+                    return Object.fromEntries(Object.entries(value).map(([k, v]) => [renameIn(k), renameIn(v)]));
+                return value;
+            };
+            for (const key of ["views", "viewsContainers", "viewsWelcome", "menus", "keybindings", "commands"]) {
+                if (pkg.contributes?.[key])
+                    pkg.contributes[key] = renameIn(pkg.contributes[key]);
+            }
+            console.log(`  → renamed ${escaped.length} view and view container ids`);
+        }
+        // The renamed views and tools appear only where this extension runs, not where the Dart extension does.
+        const requiredContext = overlay.renameIds.requiredContext;
+        const requireContext = (when) => when ? `${when} && ${requiredContext}` : requiredContext;
+        const renamedViews = new Set(Object.values(overlay.renameIds.views || {}));
+        if (requiredContext) {
+            for (const views of Object.values(pkg.contributes?.views || {})) {
+                for (const view of views) {
+                    if (renamedViews.has(view.id))
+                        view.when = requireContext(view.when);
+                }
+            }
+        }
+        const toolRenames = overlay.renameIds.languageModelTools || {};
+        const referenceRenames = overlay.renameIds.languageModelToolReferences || {};
+        for (const tool of pkg.contributes?.languageModelTools || []) {
+            if (toolRenames[tool.name]) {
+                tool.name = toolRenames[tool.name];
+                if (requiredContext)
+                    tool.when = requireContext(tool.when);
+            }
+            if (referenceRenames[tool.toolReferenceName])
+                tool.toolReferenceName = referenceRenames[tool.toolReferenceName];
+        }
+    }
     // 12. Overlay npm scripts if defined in overlay.
     if (overlay.scripts && typeof overlay.scripts === "object") {
         pkg.scripts = pkg.scripts || {};

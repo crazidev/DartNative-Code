@@ -49,8 +49,8 @@ describe("MCP server", () => {
 		const excludedTools = getExcludedTools(servers![0]);
 		assert.deepStrictEqual(excludedTools, [
 			"analyze_files",
-			"dart_fix",
-			"dart_format",
+			"dartnative_fix",
+			"dartnative_format",
 			"run_tests",
 			"flutter_driver_command",
 			"get_app_logs",
@@ -74,8 +74,8 @@ describe("MCP server", () => {
 		const excludedTools = getExcludedTools(servers![0]);
 		assert.deepStrictEqual(excludedTools, [
 			"analyze_files",
-			"dart_fix",
-			"dart_format",
+			"dartnative_fix",
+			"dartnative_format",
 			"run_tests",
 			"tool1",
 			"flutter_driver_command",
@@ -101,8 +101,8 @@ describe("MCP server", () => {
 		const excludedTools = getExcludedTools(servers![0]);
 		assert.deepStrictEqual(excludedTools, [
 			"analyze_files",
-			"dart_fix",
-			"dart_format",
+			"dartnative_fix",
+			"dartnative_format",
 			"tool1",
 			"flutter_driver_command",
 			"get_app_logs",
@@ -149,13 +149,13 @@ describe("MCP tools", () => {
 			this.skip();
 	});
 
-	it("dart_format invokes editor.action.formatDocument", async () => {
+	it("dartnative_format invokes editor.action.formatDocument", async () => {
 		await closeAllOpenFiles();
 		const formatDocument = sb.stub(vs.commands, "executeCommand").callThrough()
 			.withArgs("editor.action.formatDocument").resolves();
 
 
-		await vs.lm.invokeTool("dart_format", { input: { filePath: emptyFile.path }, toolInvocationToken: undefined });
+		await vs.lm.invokeTool("dartnative_format", { input: { filePath: emptyFile.path }, toolInvocationToken: undefined });
 
 		const doc = currentDoc();
 		assert.equal(fsPath(doc.uri), fsPath(emptyFile));
@@ -163,12 +163,12 @@ describe("MCP tools", () => {
 		assert.equal(doc.isDirty, false);
 	});
 
-	it("dart_fix with filePath invokes editor.action.fixAll", async () => {
+	it("dartnative_fix with filePath invokes editor.action.fixAll", async () => {
 		await closeAllOpenFiles();
 		const fixAll = sb.stub(vs.commands, "executeCommand").callThrough()
 			.withArgs("editor.action.fixAll").resolves();
 
-		await vs.lm.invokeTool("dart_fix", { input: { filePath: emptyFile.path }, toolInvocationToken: undefined });
+		await vs.lm.invokeTool("dartnative_fix", { input: { filePath: emptyFile.path }, toolInvocationToken: undefined });
 
 		const doc = currentDoc();
 		assert.equal(fsPath(doc.uri), fsPath(emptyFile));
@@ -176,11 +176,11 @@ describe("MCP tools", () => {
 		assert.equal(doc.isDirty, false);
 	});
 
-	it("dart_fix without filePath invokes dart.edit.fixAllInWorkspace", async () => {
+	it("dartnative_fix without filePath invokes dart.edit.fixAllInWorkspace", async () => {
 		const fixAllInWorkspace = sb.stub(vs.commands, "executeCommand").callThrough()
 			.withArgs("dart.edit.fixAllInWorkspace").resolves();
 
-		await vs.lm.invokeTool("dart_fix", { input: {}, toolInvocationToken: undefined });
+		await vs.lm.invokeTool("dartnative_fix", { input: {}, toolInvocationToken: undefined });
 
 		assert.ok(fixAllInWorkspace.calledOnce, "fixAllInWorkspace should be called");
 	});

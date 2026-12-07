@@ -102,6 +102,7 @@ import { FlutterPostMessageSidebar } from "./views/devtools/legacy_post_message_
 import { PropertyEditor } from "./views/devtools/property_editor";
 import { FlutterDtdSidebar } from "./views/devtools/sidebar";
 import { DartPackagesProvider } from "./views/packages_view";
+import { dartExtensionClash, explainDartExtensionClash } from "./dartnative/dart_extension";
 import { pickDartNativeSdkFolder, setDartNativeLicenseKeyCommand } from "./dartnative/sdk_locator";
 
 let maybeAnalyzer: LspAnalyzer | undefined;
@@ -156,6 +157,20 @@ export async function activate(context: vs.ExtensionContext, isRestart = false) 
 	const webClient = new WebClient(extensionVersion);
 
 	util.logTime("Code called activate");
+
+	// This extension and the Dart extension it is built from can't run in the same window.
+	const dartExtension = dartExtensionClash();
+	if (dartExtension !== "none") {
+		logger.warn(dartExtension === "explain"
+			? "The Dart extension is enabled in a DartNative workspace, so DartNative isn't starting."
+			: "The Dart extension is enabled in a workspace without DartNative projects, so DartNative steps aside.");
+		if (dartExtension === "explain")
+			explainDartExtensionClash(context);
+		return exportedApi;
+	}
+	// The views and language model tools that the Dart extension has too appear only where this extension
+	// runs (package.json requires this context for them).
+	void vs.commands.executeCommand("setContext", "dartnative:active", true);
 
 	// Wire up a reload command that will re-initialise everything.
 	context.subscriptions.push(vs.commands.registerCommand("_dart.reloadExtension", async (reason?: ExtensionRestartReason, data?: string) => {
@@ -228,8 +243,9 @@ export async function activate(context: vs.ExtensionContext, isRestart = false) 
 	setupLog(config.toolingDaemonLogFile, LogCategory.DartToolingDaemon);
 	setupLog(config.devToolsLogFile, LogCategory.DevTools);
 
-	const hasMissingDartNativeSdk = !config.dartNativeSdkPath
-		|| !workspaceContextUnverified.sdks.flutter
+	// The SDK found by the workspace scan (from dartNativeSdkPath, the project's package config, PATH,
+	// DARTNATIVE_ROOT or ~/zero) is enough. An empty dartNativeSdkPath setting doesn't make it missing.
+	const hasMissingDartNativeSdk = !workspaceContextUnverified.sdks.flutter
 		|| !fs.existsSync(path.join(workspaceContextUnverified.sdks.flutter, "bin", executableNames.dn));
 
 	if (!workspaceContextUnverified.sdks.dart || (workspaceContextUnverified.hasAnyFlutterProjects && !workspaceContextUnverified.sdks.flutter) || hasMissingDartNativeSdk) {
@@ -670,7 +686,7 @@ export async function activate(context: vs.ExtensionContext, isRestart = false) 
 	// Register our view providers.
 	const dartPackagesProvider = new DartPackagesProvider(logger, projectFinder, workspaceContext);
 	context.subscriptions.push(dartPackagesProvider);
-	const packagesTreeView = vs.window.createTreeView("dartDependencyTree", { treeDataProvider: dartPackagesProvider });
+	const packagesTreeView = vs.window.createTreeView("dartnativeDependencyTree", { treeDataProvider: dartPackagesProvider });
 	context.subscriptions.push(packagesTreeView);
 
 	if (dartToolingDaemon && dartCapabilities.supportsDevToolsDtdSidebar)
