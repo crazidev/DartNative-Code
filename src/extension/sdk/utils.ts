@@ -118,7 +118,7 @@ export class SdkUtils {
 
 		if (isDartNative) {
 			const msg = !config.dartNativeSdkPath
-				? "DartNative SDK path is not set. Please locate your DartNative SDK."
+				? "DartNative SDK not found. Please locate your DartNative SDK."
 				: "DartNative binary ('dn') not found. Please locate your DartNative SDK.";
 			void promptToLocateDartNativeSdk(this.logger, msg, commandToReRun);
 		} else if (isFlutter && workspaceContext.sdks.flutter && !workspaceContext.sdks.dart) {

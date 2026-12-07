@@ -2,7 +2,7 @@
 	"_comment": "DartNative manifest overlay — applied by scripts/patch-manifest.ts at build time.",
 	"displayName": "DartNative",
 	"name": "dartnative",
-	"version": "3.145.2",
+	"version": "3.145.3",
 	"publisher": "Beatcode-studio",
 	"description": "DartNative framework support and debugger for Visual Studio Code.",
 	"keywords": [
@@ -395,5 +395,31 @@
 		"unpatch:all": "./scripts/unpatch-all.sh",
 		"unpatch:manifest": "node scripts/unpatch-manifest.js",
 		"unpatch:source": "node scripts/unpatch-source.js"
+	},
+	"renameIds": {
+		"_comment": "Ids the Dart extension contributes too. Renamed last, after the other view changes, so that the two extensions can be installed side by side without VS Code reporting duplicates. The renamed views and tools also require `requiredContext`, which the extension sets once it runs, so that they don't appear empty where the Dart extension runs instead.",
+		"views": {
+			"dartDependencyTree": "dartnativeDependencyTree",
+			"sidebarDevToolsMemory": "dartnativeDevToolsMemory",
+			"sidebarDevToolsNetwork": "dartnativeDevToolsNetwork",
+			"sidebarDevToolsLogging": "dartnativeDevToolsLogging"
+		},
+		"viewIdPrefixes": {
+			"sidebarDevTools": "dartnativeDevTools"
+		},
+		"viewContainers": {
+			"sidebarDevToolsContainer": "dartnativeDevToolsContainer"
+		},
+		"languageModelTools": {
+			"get_dart_tooling_daemon_dtd_uri": "get_dartnative_tooling_daemon_dtd_uri",
+			"dart_format": "dartnative_format",
+			"dart_fix": "dartnative_fix"
+		},
+		"languageModelToolReferences": {
+			"get_dtd_uri": "get_dartnative_dtd_uri",
+			"dart_format": "dartnative_format",
+			"dart_fix": "dartnative_fix"
+		},
+		"requiredContext": "dartnative:active"
 	}
 }
